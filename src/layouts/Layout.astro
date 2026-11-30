@@ -63,13 +63,28 @@ const barbershopSchema = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: 'Barber services',
-    itemListElement: SERVICES.map((service) => ({
-      "@type": "Offer",
-      price: service.price,
-      priceCurrency: "USD",
-      url: `${WEBSITE_URL}${service.path}`,
-      itemOffered: { "@type": "Service", "@id": `${WEBSITE_URL}${service.path}#service`, name: service.name, description: service.description, url: `${WEBSITE_URL}${service.path}`, provider: { "@id": `${WEBSITE_URL}/#business` } },
-    })),
+    itemListElement: [
+      ...SERVICES.map((service) => ({
+        "@type": "Offer",
+        price: service.price,
+        priceCurrency: "USD",
+        url: `${WEBSITE_URL}${service.path}`,
+        itemOffered: { "@type": "Service", "@id": `${WEBSITE_URL}${service.path}#service`, name: service.name, description: service.description, url: `${WEBSITE_URL}${service.path}`, provider: { "@id": `${WEBSITE_URL}/#business` } },
+      })),
+      {
+        "@type": "Offer",
+        price: HAIRCUT_BEARD_COMBO.price,
+        priceCurrency: "USD",
+        url: `${WEBSITE_URL}${HAIRCUT_BEARD_COMBO.detailsPath}`,
+        itemOffered: {
+          "@type": "Service",
+          name: HAIRCUT_BEARD_COMBO.name,
+          description: HAIRCUT_BEARD_COMBO.description,
+          url: `${WEBSITE_URL}${HAIRCUT_BEARD_COMBO.detailsPath}`,
+          provider: { "@id": `${WEBSITE_URL}/#business` },
+        },
+      },
+    ],
   },
 };
 
