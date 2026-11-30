@@ -9,6 +9,7 @@ import {
   FAQS,
   MAPS_URL,
   PHONE_DISPLAY,
+  HAIRCUT_BEARD_COMBO,
   SERVICES,
   WEBSITE_URL,
 } from "../data/business";
@@ -47,7 +48,10 @@ ${BUSINESS_HOURS_NOTE}
 
 ## Services
 
-${SERVICES.map((service) => `- [${service.name}](${WEBSITE_URL}${service.path}): ${service.description}`).join("\n")}
+${[
+  ...SERVICES.map((service) => `- [${service.name}](${WEBSITE_URL}${service.path}): ${service.description}`),
+  `- [${HAIRCUT_BEARD_COMBO.name}](${WEBSITE_URL}${HAIRCUT_BEARD_COMBO.detailsPath}): Haircut plus beard trim, $${HAIRCUT_BEARD_COMBO.price}, ${HAIRCUT_BEARD_COMBO.description.charAt(0).toLowerCase()}${HAIRCUT_BEARD_COMBO.description.slice(1)}`,
+].join("\n")}
 
 ## Visit FAQ
 

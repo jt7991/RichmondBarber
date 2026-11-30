@@ -29,7 +29,7 @@ ${heading}# ${HAIRCUT_BEARD_COMBO.name}
 
 - Price: $${HAIRCUT_BEARD_COMBO.price} USD
 - Duration: ${HAIRCUT_BEARD_COMBO.durationMinutes} minutes
-- Available with Joe or Sam; includes a hot towel and straight-razor line-up.
-- [Meet your barbers](${WEBSITE_URL}/about/)
+- ${HAIRCUT_BEARD_COMBO.description}
+- [Meet your barbers](${WEBSITE_URL}${HAIRCUT_BEARD_COMBO.detailsPath})
 `;
 }

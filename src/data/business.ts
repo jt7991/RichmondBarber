@@ -132,7 +132,16 @@ export const SERVICES = [
 // Other prices and durations were verified in the public Square booking menu on 2026-09-14.
 // Update this data alongside Square when the menu changes.
 export const SERVICE_DETAILS_VERIFIED = "2026-09-14";
-export const HAIRCUT_BEARD_COMBO = { name: "Haircut and Beard Trim", price: 75, durationMinutes: 40 };
+// No separate service page. The pricing menu, offer catalog, and llms.txt
+// all describe this combo from here and link to the about page.
+export const HAIRCUT_BEARD_COMBO = {
+  name: "Haircut and Beard Trim",
+  price: 75,
+  durationMinutes: 40,
+  description:
+    "Available with Joe or Sam; includes a hot towel and straight-razor line-up.",
+  detailsPath: "/about/",
+};
 export const BARBERS = [
   { name: "Joe", id: "joe", bookingUrl: `${BOOKING_URL}/PUBAN2KEYN7APOI3Q642GIBN` },
   { name: "Sam", id: "sam", bookingUrl: `${BOOKING_URL}/PKLMKZDNZQOUDJBFDN5OEHHR` },
